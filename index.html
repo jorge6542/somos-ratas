@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-CL"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Somos Ratas"><meta name="theme-color" content="#ffc91f">
 <title>Somos Ratas</title>
 <meta name="claude:search" content="App de descuentos por día en Chile según tarjeta bancaria, separada en ropa, comer y beber, y panoramas como el cine. Se elige el día, se toca una tienda y se calcula cuánto se paga con el descuento. Fondo amarillo queso con agujeros y una rata con un letrero de SALE. También: convenios, beneficios bancarios, cuponera, descuentos de hoy.">
@@ -15,6 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1c1711);--ink:light-dark(#241a0e,#f8f0df);--soft:light-dark(#685c4b,#bcae97);--line:light-dark(#e6ddcb,#3d3427);--tint:light-dark(#fff4cf,#2b2418);--red:light-dark(#d0021f,#ff7480);--q:#ffc91f;--hole:#f0ab00;--k:#241a0e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html,body{touch-action:pan-x pan-y}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -265,4 +266,6 @@ else if(b.dataset.k){const k=b.dataset.k;off=off.includes(k)?off.filter(x=>x!==k
 $('dlg').addEventListener('input',e=>{if(e.target.id==='precio')cuenta()});
 let ult=iso(new Date());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso(new Date())!==ult){ult=iso(new Date());sel=0;pinta()}});
 pinta();
+for(const ev of['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+let lastT=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastT<300&&!e.target.closest('input'))e.preventDefault();lastT=n},{passive:false});
 }</script></body></html>
