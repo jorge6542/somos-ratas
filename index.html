@@ -117,7 +117,9 @@ fal:['Débito Falabella','Banco Falabella','#4a6b00','https://www.bancofalabella
 rip:['Ripley','Crédito','#8b2f86','https://www.bancoripley.cl/beneficios-y-promociones',dc+'ripley'],
 mach:['MACH','MACHBANK','#5a2fc2','https://bases.somosmach.com/hc/es/articles/50113517050381-Legales-Campa%C3%B1as-y-promociones-Vigentes-Noviembre-2026',dc+'mach'],
 ten:['Tenpo','Prepago o crédito','#00726a','https://www.tenpo.cl/bases','https://nbeneficios.cl/beneficios?tarjeta=tenpo&categoria=comida'],
-mp:['Mercado Pago','Prepago','#006fa8','https://www.mercadopago.cl/landing/beneficios-tarjeta-prepago','https://descuentos.cl/comercio/cinepolis']};
+mp:['Mercado Pago','Prepago','#006fa8','https://www.mercadopago.cl/landing/beneficios-tarjeta-prepago','https://descuentos.cl/comercio/cinepolis'],
+en:['Entel','Club Entel: pide el código en la app','#c2410c','https://www.entel.cl/beneficios',dc+'entel'],
+mov:['Movistar','Club Movistar: revisa la app','#0072bc','https://ww2.movistar.cl/blog/post/beneficios-app-mi-movistar/','https://www.consultadesaldo.com/descuentos-movistar-chile/']};
 const T=[0,1,2,3,4,5,6],MV=[3,4,5],JV=[4,5],J=[4],LV=[1,2,3,4,5],JD=[4,5,6,0];
 const o=(k,v,d,t,f,x)=>({k,v,d,t:t||'',f:!!f,...x});
 const R='El banco dice "Tarjetas BancoEstado", sin nombrar la CuentaRUT: pregunta antes.';
@@ -137,28 +139,29 @@ fo('CAT'),fo('Columbia'),fo('Crocs'),fo('Rockford'),fo('Merrell'),fo('Hush Puppi
 ["Fashion's Park",'Ropa',o('ch',25,[1],'25% adicional los lunes. También con débito.'),o('ch',15,[0,2,3,4,5,6],'15% adicional, en local y online. También con débito.'),o('be',15,T,'En tiendas y en fashionspark.com. '+R,1)],
 ['Holly Concept','Ropa',o('ch',20,J,'20% adicional.'),o('be',15,[2],'En tiendas y web. '+R,1)],
 ['Dutties','Ropa',o('be',20,[0],'En tiendas. '+R,1)],
+['Revesderecho','Ropa',o('en',20,J,'Cliente Entel: descarga el código en la App Entel antes de pagar.')],
 ['Humana','Ropa',o('ch',30,J)],
 ['Totto','Ropa',o('ch',30,T)],
 ['Zapatos.cl','Ropa',o('ch',40,[1]),o('ch',20,MV)],
 ['Calcetines Bacanes','Ropa',o('ch',20,T)],
 ['Maxó','Ropa',o('ch',20,T)],
 ['KFC','Comer',o('ch',30,J,'Solo en caja, débito o crédito. Antes descarga el código en la app Mi Banco y muéstralo. No sirve en el tótem.',1),o('mach',30,[1],'Solo en el Chicken Share Mixto, con débito o crédito MACHBANK.',1)],
-["Papa John's",'Comer',o('rip',40,J),o('cmr',40,[2]),o('be',25,[0]),o('ten',25,[0],'Se aplica con 6 dígitos de tu tarjeta como código.')],
+["Papa John's",'Comer',o('rip',40,J),o('cmr',40,[2]),o('be',25,[0]),o('ten',25,[0],'Se aplica con 6 dígitos de tu tarjeta como código.'),o('en',25,LV,'Compra mínima $15.000, no sirve en combos ni promociones. Online, app o local. Cliente Entel: descarga el código en la App Entel antes de pagar.',1)],
 ["Carl's Jr.",'Comer',o('rip',40,J),o('be',40,[2]),o('ch',20,[3],'',1)],
 ['Mamut','Comer',o('rip',40,J),o('cmr',40,[1],'Solo presencial.',1),o('fal',30,[1],'Solo presencial.',1),o('ch',30,[2],'30% en locales y 40% por la app. El banco lo muestra el martes, pero la letra chica dice miércoles.',1)],
 ["McDonald's",'Comer',o('rip',30,T,'Revisa en la app de Ripley si pide cupón.'),o('cmr',40,[1]),o('mach',20,[2],'En la app de McDonald\'s, con débito o prepago. Compra mínima de $12.000.',1),o('ch',30,[5],'Por Rappi: 30% adicional, pedido mínimo $7.000 y tope $9.000.',1,{m:9000})],
-["Domino's Pizza",'Comer',o('be',40,T,'Figura para todos los días. Confirma antes de pedir.'),o('ch',40,[2],'Con los 6 primeros dígitos de tu tarjeta.',1),o('cmr',40,[3])],
-['Starbucks','Comer',o('ch',30,[5],'En el local, débito o crédito. No sirve en el aeropuerto.',1),o('mach',30,[1],'Con débito, crédito o prepago MACHBANK.',1)],
+["Domino's Pizza",'Comer',o('be',40,T,'Figura para todos los días. Confirma antes de pedir.'),o('ch',40,[2],'Con los 6 primeros dígitos de tu tarjeta.',1),o('cmr',40,[3]),o('en',40,[0],'Cliente Entel: descarga el código en la App Entel antes de pagar.')],
+['Starbucks','Comer',o('ch',30,[5],'En el local, débito o crédito. No sirve en el aeropuerto.',1),o('mach',30,[1],'Con débito, crédito o prepago MACHBANK.',1),o('en',30,[2,3],'En bebidas. Cliente Entel: descarga el código en la App Entel antes de pagar.',1)],
 ["Barrio Chick'en",'Comer',o('ch',40,[5],'En tótem y app.',1),o('cmr',40,[1]),o('be',30,[2],'Tope de $16.000.',0,{m:16000}),o('rip',30,[3],'En delivery.')],
-['Doggis','Comer',o('ch',40,[3],'En tótem y app.',1),o('cmr',40,[1]),o('be',30,[2])],
+['Doggis','Comer',o('ch',40,[3],'En tótem y app.',1),o('cmr',40,[1]),o('be',30,[2]),o('en',30,[3],'Cliente Entel: descarga el código en la App Entel antes de pagar.')],
 ['Juan Maestro','Comer',o('ch',40,[3],'En tótem y app.',1)],
 ['Tommy Beans','Comer',o('ch',40,[3],'En tótem y app.',1)],
-['Burger King','Comer',o('rip',40,[2]),o('be',40,[0])],
+['Burger King','Comer',o('rip',40,[2]),o('be',40,[0]),o('en',25,[3],'Cliente Entel: descarga el código en la App Entel antes de pagar.')],
 ["Wendy's",'Comer',o('ch',30,[1],'Presencial.',1),o('mach',30,[3],'Solo en la Baconator Doble, con débito o crédito MACHBANK.',1)],
 ['China Wok','Comer',o('ch',30,[5],'Presencial.',1),o('mach',30,[3],'Solo en el Wok 1, con débito o crédito MACHBANK.',1)],
-['Just Burger','Comer',o('rip',40,[1],'Tope de $20.000.',0,{m:20000})],
+['Just Burger','Comer',o('rip',40,[1],'Tope de $20.000.',0,{m:20000}),o('en',25,[1,2,4,0],'Cliente Entel: descarga el código en la App Entel antes de pagar.')],
 ['Lovdo','Comer',o('ch',40,[3],'Por la app.',1)],
-["Dunkin'",'Comer',o('ch',30,[1,3],'Con los 6 primeros dígitos de tu tarjeta.',1)],
+["Dunkin'",'Comer',o('ch',30,[1,3],'Con los 6 primeros dígitos de tu tarjeta.',1),o('en',30,J,'En el total de la boleta. Cliente Entel: descarga el código en la App Entel antes de pagar.',1)],
 ['Juan Valdez','Comer',o('cmr',40,[5]),o('rip',20,T)],
 ['Marley Coffee','Comer',o('ch',35,[2],'En local y online.',1)],
 ['OAKBERRY','Comer',o('ch',20,[1],'Presencial.',1)],
@@ -170,6 +173,9 @@ fo('CAT'),fo('Columbia'),fo('Crocs'),fo('Rockford'),fo('Merrell'),fo('Hush Puppi
 ['Hellowine','Comer',o('cmr',30,T),o('rip',20,T)],
 ['HelloBeer','Comer',o('rip',20,T)],
 ['Sacacorchos','Comer',o('rip',40,T)],
+['El Café Rosa','Comer',o('en',25,[1,2,4],'Cliente Entel: descarga el código en la App Entel antes de pagar.')],
+['miCoca-Cola.cl','Comer',o('en',25,T,'Compra online en micoca-cola.cl. Cliente Entel: descarga el código en la App Entel antes de pagar.')],
+['Melt Pizzas','Comer',o('mov',30,J,'Ojo: en 2026 se informó que el Club Movistar estaba suspendido. Revisa en la app Mi Movistar si sigue antes de pedir.')],
 ['Gorilas','Comer',o('ch',20,J,'',1)],
 ['Green Lab','Comer',o('ch',20,JD,'',1)],
 ['Buffet Express','Comer',o('mach',20,[5],'Con débito, crédito, prepago o QR MACHBANK.',1)],
@@ -187,6 +193,7 @@ fo('CAT'),fo('Columbia'),fo('Crocs'),fo('Rockford'),fo('Merrell'),fo('Hush Puppi
 ['Expendio','Comer',o('rip',20,T,'Presencial, tope de $40.000.',0,{m:40000}),o('ten',20,[0,2,3,4,5,6])],
 ['PedidosYa','Comer',o('ch',30,T,'30% adicional. Revisa las condiciones en la app.'),o('rip',30,T,'Tope de $4.000, una vez al mes.',0,{m:4000})],
 ['Cinépolis','Panoramas',o('mach',50,JD,'Entradas 2D con tarjeta MACHBANK. Código 488235002026, máximo 4 entradas por compra.',1),o('be',50,T,'Entradas 2D en el cine, pagando con RUTPay. Máximo 4 entradas al mes.'),o('rip','2x1',[5]),o('mp','2 por $8.990',[0],'Con la prepago Mastercard, los domingos. Online cobran $700 de cargo por entrada.',1)],
+['Cinemark','Panoramas',o('en','Dcto.',T,'Descuento en entradas y confitería todos los días; el porcentaje está en la App Entel.',1,{sv:10})],
 ['Cineplanet','Panoramas',o('be',40,T,'40% pagando con RUTPay. Con la tarjeta BancoEstado es 30%.')],
 ['GameClub','Panoramas',o('be',50,T)],
 ['Coney Park','Panoramas',o('rip',25,[1,2,3,4])],
@@ -213,7 +220,7 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){re
 let off=load('desc.off',[]),fav=load('desc.fav',[]),cat=load('desc.cat','Ropa'),sel=0,q='',cur=null,pick=0;
 const dias=()=>{const t=new Date();return Array.from({length:14},(_,i)=>new Date(t.getFullYear(),t.getMonth(),t.getDate()+i))};
 const vale=(f,d)=>{const s=iso(d);return !off.includes(f.k)&&f.d.includes(d.getDay())&&s>=(f.a||'2026-12-01')&&s<=(f.z||'2026-12-31')};
-const val=f=>typeof f.v==='number'?f.v:50,txt=f=>typeof f.v==='number'?f.v+'%':f.v;
+const val=f=>typeof f.v==='number'?f.v:(f.sv??50),txt=f=>typeof f.v==='number'?f.v+'%':f.v;
 const mejores=(s,d)=>s.of.filter(f=>vale(f,d)).sort((a,b)=>val(b)-val(a)||b.f-a.f);
 const dtx=f=>f.d.length===7?'todos los días':f.d.slice().sort((a,b)=>(a||7)-(b||7)).map(x=>DS[x]).join(', ');
 const chip=k=>`<span class="chip" style="--c:${K[k][2]}">${K[k][0]}</span>`;
@@ -230,8 +237,8 @@ else{const ok=x=>x[1].some(f=>f.f&&val(f)===val(x[1][0])),top=r.find(ok)||r[0],f
 h=`<button class="hero" data-n="${esc(top[0].n)}"><span class="n">${typeof f.v==='number'?txt(f):'2x1'}</span><span><strong>${esc(top[0].n)}</strong>${chip(f.k)}<span class="s">Toca para calcular cuánto pagas</span></span></button>`;
 const rest=r.filter(x=>x!==top),g=rest.filter(x=>fav.includes(x[0].n)),a=rest.filter(x=>!g.includes(x)&&ok(x)),b=rest.filter(x=>!g.includes(x)&&!ok(x));
 if(g.length)h+=`<h2>Tus guardadas</h2>`+g.map(x=>row(x)).join('');
-if(a.length)h+=`<h2>Publicados por el banco</h2>`+a.map(x=>row(x)).join('');
-if(b.length)h+=`<h2>Pregunta antes de pagar</h2><p class="s">Los vi en otras páginas, no en la del banco.</p>`+b.map(x=>row(x)).join('')}
+if(a.length)h+=`<h2>Publicados oficialmente</h2>`+a.map(x=>row(x)).join('');
+if(b.length)h+=`<h2>Pregunta antes de pagar</h2><p class="s">Los vi en otras páginas, no en la oficial.</p>`+b.map(x=>row(x)).join('')}
 h+=`<button class="more" data-c="${cat==='Otros'?'Ropa':'Otros'}">${cat==='Otros'?'Volver a Ropa':'Ver también farmacia, casa y súper'}</button>`}
 $('list').innerHTML=h};
 const pinta=()=>{const ds=dias(),d=ds[sel],cs=['Ropa','Comer','Panoramas'],tot=cs.reduce((a,c)=>a+dia(c).length,0);
@@ -247,7 +254,7 @@ ${typeof f.v==='number'?`<div class="calc"><label for="precio">¿Cuánto cuesta?
 <div class="cond">${hoy?'':`<p class="warn">Ojo: este descuento no corre ${cuando(sel)}. Días: ${dtx(f)}.</p>`}${f.f?'':'<p class="warn">Por confirmar: pregunta en caja antes de pagar.</p>'}${f.t?`<p>${esc(f.t)}</p>`:''}<a href="${f.f?K[f.k][3]:K[f.k][4]}" target="_blank" rel="noopener">Ver de dónde salió</a></div>
 ${otras.length?`<ul class="oth"><li class="s">Otros días</li>${otras.map(g=>`<li><b>${txt(g)}</b>${chip(g.k)}<span class="s">${dtx(g)}</span></li>`).join('')}</ul>`:''}`;cuenta()};
 const abre=n=>{const s=D.find(x=>x.n===n),m=mejores(s,dias()[sel]);cur={s,fs:m.length?m:s.of.filter(f=>!off.includes(f.k)).sort((a,b)=>val(b)-val(a)),hoy:m.length>0};pick=0;$('sh').innerHTML='';hoja();$('dlg').showModal();$('dlg').scrollTop=0};
-const tarjetas=()=>{cur=null;$('sh').innerHTML=`<header><h3>Mis tarjetas</h3><span></span><button class="ic" id="x" aria-label="Cerrar">${X}</button></header><p class="s" style="margin:0 0 6px">Apaga la que no quieras usar y sus descuentos desaparecen.</p>`+Object.entries(K).map(([k,x])=>`<button class="sw" data-k="${k}" style="--c:${x[2]}" aria-pressed="${!off.includes(k)}"><i></i><span><strong>${x[0]}</strong><span class="s">${x[1]}</span></span><u></u></button>`).join('')};
+const tarjetas=()=>{cur=null;$('sh').innerHTML=`<header><h3>Tarjetas y compañías</h3><span></span><button class="ic" id="x" aria-label="Cerrar">${X}</button></header><p class="s" style="margin:0 0 6px">Apaga la que no quieras usar y sus descuentos desaparecen.</p>`+Object.entries(K).map(([k,x])=>`<button class="sw" data-k="${k}" style="--c:${x[2]}" aria-pressed="${!off.includes(k)}"><i></i><span><strong>${x[0]}</strong><span class="s">${x[1]}</span></span><u></u></button>`).join('')};
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;const x=$('days').scrollLeft;pinta();$('days').scrollLeft=x});
 const setCat=c=>{cat=c;if(c!=='Otros')save('desc.cat',c);q='';$('q').value='';pinta()};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCat(b.dataset.c)});
