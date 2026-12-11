@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es-CL"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Somos Ratas"><meta name="theme-color" content="#ffc91f">
+<title>Somos Ratas</title>
+<meta name="claude:search" content="App de descuentos por día en Chile según tarjeta bancaria, separada en ropa, comer y beber, y panoramas como el cine. Se elige el día, se toca una tienda y se calcula cuánto se paga con el descuento. Fondo amarillo queso con agujeros y una rata con un letrero de SALE. También: convenios, beneficios bancarios, cuponera, descuentos de hoy.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Titan+One&display=swap">
+<style>
+/* VOICE diario y chistoso, para usar con una mano
+   IDEA un trozo de queso: la rata vive ahí y se lleva los descuentos
+   PICTURE la rata asomada sobre las tres categorías
+   COLOUR queso, café casi negro, rojo precio, lila rata
+   TYPE Titan One solo en el nombre; Archivo condensada en cifras
+   LAYOUT nombre, días, rata, tres categorías, lista; detalle en hoja inferior */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1711);--ink:light-dark(#241a0e,#f8f0df);--soft:light-dark(#685c4b,#bcae97);--line:light-dark(#e6ddcb,#3d3427);--tint:light-dark(#fff4cf,#2b2418);--red:light-dark(#d0021f,#ff7480);--q:#ffc91f;--hole:#f0ab00;--k:#241a0e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.w{max-width:620px;margin:auto;padding-inline:16px;position:relative}
+.n{font-stretch:62%;font-weight:900;letter-spacing:-.01em;color:var(--red);line-height:.9;white-space:nowrap}
+.chip{display:inline-block;background:var(--c);color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.s{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:radial-gradient(circle 46px at 102% 34px,var(--hole) 98%,#0000),radial-gradient(circle 20px at 63% 4px,var(--hole) 96%,#0000),radial-gradient(circle 34px at -8px 214px,var(--hole) 98%,#0000),radial-gradient(circle 11px at 46% 168px,var(--hole) 94%,#0000),var(--q);color:var(--k);padding-top:14px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{margin:0;font:400 clamp(27px,8.2vw,38px)/1 'Titan One',Archivo,sans-serif}
+.mine{min-height:44px;border:2px solid var(--k);background:var(--q);border-radius:12px;padding:0 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:0 16px;scroll-snap-type:x proximity;scroll-padding:16px}.days::-webkit-scrollbar{display:none}
+.days button{flex:none;scroll-snap-align:start;border:0;background:#fff7;color:var(--k);min-width:62px;min-height:62px;border-radius:14px;padding:6px 10px;font-size:14px;font-weight:600;line-height:1.15}
+.days b{display:block;font-size:24px;font-stretch:75%;font-weight:900}
+.days [aria-pressed=true]{background:var(--k);color:#fff}
+.say{display:grid;grid-template-columns:minmax(0,1fr) 148px;align-items:end;gap:8px;margin-top:12px}
+.say p{margin:0 0 26px;font-size:19px;line-height:1.2;font-weight:700;text-wrap:balance}
+.say svg{display:block;width:148px;height:122px}
+.eye{animation:b 5s infinite;transform-origin:50% 56px;transform-box:view-box}@keyframes b{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border-radius:20px 20px 0 0;margin-inline:-16px;padding:14px 16px 0;gap:8px;position:relative}
+.tabs button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;min-height:96px;padding:10px 4px;font-weight:700;font-size:15px;line-height:1.15}
+.tabs svg{display:block;width:34px;height:34px;margin:0 auto 4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tabs small{display:block;font-size:13px;font-weight:500}
+.tabs [aria-pressed=true]{background:var(--q);border-color:var(--q);color:var(--k)}
+</style>
+<header class="top"><div class="w">
+<div class="bar"><h1>Somos Ratas</h1><button class="mine" id="mine">Mis tarjetas</button></div>
+<div class="days" id="days" role="group" aria-label="Elegir día"></div>
+<div class="say"><p id="say">Es lo que somos.</p>
+<svg viewBox="0 0 148 122" role="img" aria-label="Una rata con un letrero que dice SALE"><g stroke="#241a0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M124 122c18-6 20-26 8-34-6-4-11 2-6 6" fill="none" stroke="#f08fa2" stroke-width="6"/>
+<circle cx="37" cy="31" r="23" fill="#9a8fa8"/><circle cx="38" cy="33" r="13" fill="#f5a3b1" stroke="none"/>
+<circle cx="103" cy="31" r="23" fill="#9a8fa8"/><circle cx="102" cy="33" r="13" fill="#f5a3b1" stroke="none"/>
+<path d="M26 122c0-56 14-90 44-90s44 34 44 90z" fill="#b3a8bf"/>
+<g class="eye"><circle cx="53" cy="56" r="8" fill="#fff"/><circle cx="87" cy="56" r="8" fill="#fff"/><circle cx="55" cy="58" r="3.4" fill="#241a0e" stroke="none"/><circle cx="85" cy="58" r="3.4" fill="#241a0e" stroke="none"/></g>
+<path d="M44 45l14 3M96 45l-14 3" fill="none"/>
+<ellipse cx="70" cy="73" rx="7.5" ry="5.5" fill="#f08fa2"/>
+<path d="M70 79v3M61 82q9 6 18 0" fill="none"/><path d="M66 84.5h8v6h-8z" fill="#fff" stroke-width="2"/>
+<path d="M40 74l-22-5M40 80l-23 3M100 74l22-5M100 80l23 3" fill="none" stroke-width="2"/>
+<g transform="rotate(-5 70 107)"><rect x="24" y="94" width="92" height="27" rx="5" fill="#fff"/>
+<text x="70" y="115.5" text-anchor="middle" font-family="'Titan One',Archivo,sans-serif" font-size="21" fill="#d0021f" stroke="none" letter-spacing="1.5">SALE</text>
+<circle cx="30" cy="96" r="7" fill="#f5a3b1"/><circle cx="110" cy="96" r="7" fill="#f5a3b1"/></g></g></svg></div>
+<div class="tabs" id="tabs" role="group" aria-label="Categoría"></div>
+</div></header>
+
+<style>
+#q{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:0 14px;font-size:16px;margin-top:14px}
+.hero{width:100%;margin-top:14px;border:0;text-align:left;background:var(--tint);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.hero .n{font-size:clamp(68px,21vw,96px)}.hero strong{display:block;font-size:23px;line-height:1.1;margin-bottom:8px}.hero .s{display:block;margin-top:6px}
+h2{font-size:18px;font-weight:800;margin:24px 0 2px}h2+.s{margin:0 0 4px}
+.row{width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;display:grid;grid-template-columns:86px minmax(0,1fr) 20px;gap:12px;align-items:center;padding:13px 0;min-height:72px}
+.row .n{font-size:40px}.row .n.t{font-size:23px;white-space:normal;line-height:1}.row strong{display:block;font-size:18px;line-height:1.2;margin-bottom:5px}
+.row>svg{width:20px;height:20px;fill:none;stroke:var(--soft);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.no{padding:30px 0;color:var(--soft);text-align:center}
+.more{display:block;width:100%;min-height:48px;margin:24px 0 0;border:2px solid var(--line);background:none;border-radius:14px;font-weight:600}
+footer{padding:22px 0 34px;font-size:14px;color:var(--soft)}footer p{margin:0 0 8px}
+</style>
+<main class="w"><input id="q" type="search" placeholder="Buscar una tienda" aria-label="Buscar una tienda" autocomplete="off"><div id="list"></div>
+<footer><p>Descuentos revisados el 10 de diciembre de 2026, vigentes hasta fin de mes salvo que diga otra fecha. Faltan locales: cada banco tiene muchos más.</p></footer></main>
+
+<style>
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:620px;max-height:92%;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;overflow-y:auto}
+dialog[open]{animation:u .22s ease-out}@keyframes u{from{transform:translateY(40px)}}
+dialog::backdrop{background:#1208}
+.sh{padding:18px 16px 28px}
+.sh header{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:4px;align-items:center;margin-bottom:12px}
+.sh h3{margin:0;font-size:26px;line-height:1.1;font-weight:800}
+.ic{width:44px;height:44px;border:0;background:none;padding:9px;border-radius:12px}.ic svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.ic[aria-pressed=true] svg{fill:var(--q)}
+.opts{display:grid;gap:8px;margin-bottom:14px}
+.opt{border:2px solid var(--line);background:none;border-radius:14px;min-height:54px;padding:8px 12px;display:flex;align-items:center;gap:12px;text-align:left}.opt .n{font-size:28px}.opt[aria-pressed=true]{border-color:var(--ink)}
+.calc{background:var(--q);color:var(--k);border-radius:18px;padding:16px}
+.calc label{font-weight:700;display:block}
+.calc div{display:flex;align-items:center;background:#fff;border-radius:12px;margin-top:8px;padding-left:14px;font-size:24px;font-weight:800}
+.calc input{flex:1;border:0;background:none;min-height:54px;padding:0 10px 0 6px;font-size:24px;font-weight:800;color:var(--k);outline:0}.calc div:focus-within{outline:3px solid var(--k)}
+.calc output{display:block;margin-top:12px;min-height:88px}
+.calc output b{display:block;font-size:54px;line-height:1;font-stretch:70%;font-weight:900}
+.cond{margin:16px 0 0}.cond p{margin:0 0 6px}.cond a{color:inherit;display:inline-block;padding:8px 0}
+.warn{font-weight:700}
+.oth{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);list-style:none}.oth li{padding:5px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{width:100%;border:0;border-bottom:1px solid var(--line);background:none;min-height:60px;display:grid;grid-template-columns:14px minmax(0,1fr) 52px;gap:12px;align-items:center;text-align:left;padding:8px 0}
+.sw i{width:14px;height:34px;border-radius:5px;background:var(--c)}.sw strong{display:block;line-height:1.2}
+.sw u{width:52px;height:30px;border-radius:15px;background:var(--line);position:relative;transition:background .15s}.sw u::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .15s}
+.sw[aria-pressed=true] u{background:#16803c}.sw[aria-pressed=true] u::after{transform:translateX(22px)}
+</style>
+<dialog id="dlg"><div class="sh" id="sh"></div></dialog>
+
+<script>{
+const dc='https://descuentos.cl/club/';
+const K={be:['BancoEstado','CuentaRUT','#b84600','https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios.html',dc+'bancoestado'],
+ch:['Banco de Chile','Cuenta FAN','#0b45a6','https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto',dc+'banco-de-chile'],
+cmr:['CMR Falabella','Crédito','#0a7a35','https://www.bancofalabella.cl/descuentos',dc+'banco-falabella'],
+fal:['Débito Falabella','Banco Falabella','#4a6b00','https://www.bancofalabella.cl/descuentos',dc+'banco-falabella'],
+rip:['Ripley','Crédito','#8b2f86','https://www.bancoripley.cl/beneficios-y-promociones',dc+'ripley'],
+mach:['MACH','MACHBANK','#5a2fc2','https://bases.somosmach.com/hc/es/articles/50113517050381-Legales-Campa%C3%B1as-y-promociones-Vigentes-Noviembre-2026',dc+'mach'],
+ten:['Tenpo','Prepago o crédito','#00726a','https://www.tenpo.cl/bases','https://nbeneficios.cl/beneficios?tarjeta=tenpo&categoria=comida'],
+mp:['Mercado Pago','Prepago','#006fa8','https://www.mercadopago.cl/landing/beneficios-tarjeta-prepago','https://descuentos.cl/comercio/cinepolis']};
+const T=[0,1,2,3,4,5,6],MV=[3,4,5],JV=[4,5],J=[4],LV=[1,2,3,4,5],JD=[4,5,6,0];
+const o=(k,v,d,t,f,x)=>({k,v,d,t:t||'',f:!!f,...x});
+const R='El banco dice "Tarjetas BancoEstado", sin nombrar la CuentaRUT: pregunta antes.';
+const FO='Presencial. No se suma con otras ofertas y pide cupón. Hay un 30% a 40% que es solo para clientes con plan, así que con Cuenta FAN cuenta con el 20%.';
+const fo=n=>[n,'Ropa',o('ch',20,MV,FO)];
+const D=[
+['Reebok','Ropa',o('be',50,T,'En el total de la compra, hasta el 20 de diciembre. '+R,1,{a:'2026-12-07',z:'2026-12-20'})],
+['MDF','Ropa',o('be',30,T,'En el total de la compra, presencial y online. '+R,1),o('ch',20,T)],
+['Bold','Ropa',o('be',30,[6],'En el total de la compra, solo los sábados 5 y 12 de diciembre. '+R,1,{a:'2026-12-05',z:'2026-12-12'})],
+['Belsport','Ropa',o('be',40,[6],'Sábados 5, 12 y 19 de diciembre, presencial y online. Sirve con CuentaRUT.',1,{a:'2026-12-05',z:'2026-12-19'})],
+['Adidas','Ropa',o('ch',30,MV,'Figura como 30% adicional. Pregunta si se suma a lo ya rebajado.')],
+fo('7Veinte'),fo('DHouse'),fo('BSoul'),fo('Burton'),
+['Under Armour','Ropa',o('ch',20,MV,'Tope de $50.000 de descuento. '+FO,0,{m:50000})],
+fo('CAT'),fo('Columbia'),fo('Crocs'),fo('Rockford'),fo('Merrell'),fo('Hush Puppies'),fo('Funsport'),
+['Bata','Ropa',o('ch',25,JV),o('be',15,T,'En tiendas y en bata.cl. '+R,1)],
+['North Star','Ropa',o('ch',25,JV)],
+["Fashion's Park",'Ropa',o('ch',25,[1],'25% adicional los lunes. También con débito.'),o('ch',15,[0,2,3,4,5,6],'15% adicional, en local y online. También con débito.'),o('be',15,T,'En tiendas y en fashionspark.com. '+R,1)],
+['Holly Concept','Ropa',o('ch',20,J,'20% adicional.'),o('be',15,[2],'En tiendas y web. '+R,1)],
+['Dutties','Ropa',o('be',20,[0],'En tiendas. '+R,1)],
+['Humana','Ropa',o('ch',30,J)],
+['Totto','Ropa',o('ch',30,T)],
+['Zapatos.cl','Ropa',o('ch',40,[1]),o('ch',20,MV)],
+['Calcetines Bacanes','Ropa',o('ch',20,T)],
+['Maxó','Ropa',o('ch',20,T)],
+['KFC','Comer',o('ch',30,J,'Solo en caja, débito o crédito. Antes descarga el código en la app Mi Banco y muéstralo. No sirve en el tótem.',1),o('mach',30,[1],'Solo en el Chicken Share Mixto, con débito o crédito MACHBANK.',1)],
+["Papa John's",'Comer',o('rip',40,J),o('cmr',40,[2]),o('be',25,[0]),o('ten',25,[0],'Se aplica con 6 dígitos de tu tarjeta como código.')],
+["Carl's Jr.",'Comer',o('rip',40,J),o('be',40,[2]),o('ch',20,[3],'',1)],
+['Mamut','Comer',o('rip',40,J),o('cmr',40,[1],'Solo presencial.',1),o('fal',30,[1],'Solo presencial.',1),o('ch',30,[2],'30% en locales y 40% por la app. El banco lo muestra el martes, pero la letra chica dice miércoles.',1)],
+["McDonald's",'Comer',o('rip',30,T,'Revisa en la app de Ripley si pide cupón.'),o('cmr',40,[1]),o('mach',20,[2],'En la app de McDonald\'s, con débito o prepago. Compra mínima de $12.000.',1),o('ch',30,[5],'Por Rappi: 30% adicional, pedido mínimo $7.000 y tope $9.000.',1,{m:9000})],
+["Domino's Pizza",'Comer',o('be',40,T,'Figura para todos los días. Confirma antes de pedir.'),o('ch',40,[2],'Con los 6 primeros dígitos de tu tarjeta.',1),o('cmr',40,[3])],
+['Starbucks','Comer',o('ch',30,[5],'En el local, débito o crédito. No sirve en el aeropuerto.',1),o('mach',30,[1],'Con débito, crédito o prepago MACHBANK.',1)],
+["Barrio Chick'en",'Comer',o('ch',40,[5],'En tótem y app.',1),o('cmr',40,[1]),o('be',30,[2],'Tope de $16.000.',0,{m:16000}),o('rip',30,[3],'En delivery.')],
+['Doggis','Comer',o('ch',40,[3],'En tótem y app.',1),o('cmr',40,[1]),o('be',30,[2])],
+['Juan Maestro','Comer',o('ch',40,[3],'En tótem y app.',1)],
+['Tommy Beans','Comer',o('ch',40,[3],'En tótem y app.',1)],
+['Burger King','Comer',o('rip',40,[2]),o('be',40,[0])],
+["Wendy's",'Comer',o('ch',30,[1],'Presencial.',1),o('mach',30,[3],'Solo en la Baconator Doble, con débito o crédito MACHBANK.',1)],
+['China Wok','Comer',o('ch',30,[5],'Presencial.',1),o('mach',30,[3],'Solo en el Wok 1, con débito o crédito MACHBANK.',1)],
+['Just Burger','Comer',o('rip',40,[1],'Tope de $20.000.',0,{m:20000})],
+['Lovdo','Comer',o('ch',40,[3],'Por la app.',1)],
+["Dunkin'",'Comer',o('ch',30,[1,3],'Con los 6 primeros dígitos de tu tarjeta.',1)],
+['Juan Valdez','Comer',o('cmr',40,[5]),o('rip',20,T)],
+['Marley Coffee','Comer',o('ch',35,[2],'En local y online.',1)],
+['OAKBERRY','Comer',o('ch',20,[1],'Presencial.',1)],
+['Castaño','Comer',o('rip',30,T)],
+['Café FIKA','Comer',o('rip',20,T)],
+['Go Acai','Comer',o('rip',40,JV)],
+['Helados Mó','Comer',o('rip',40,JV)],
+['Dulces Issa','Comer',o('rip',40,JV)],
+['Hellowine','Comer',o('cmr',30,T),o('rip',20,T)],
+['HelloBeer','Comer',o('rip',20,T)],
+['Sacacorchos','Comer',o('rip',40,T)],
+['Gorilas','Comer',o('ch',20,J,'',1)],
+['Green Lab','Comer',o('ch',20,JD,'',1)],
+['Buffet Express','Comer',o('mach',20,[5],'Con débito, crédito, prepago o QR MACHBANK.',1)],
+['De Barrio','Comer',o('cmr',40,[1,2,3,4],'Presencial y sin tope, Región Metropolitana.',1),o('fal',30,[1,2,3,4],'Presencial y sin tope, Región Metropolitana.',1)],
+['Club de Restaurantes','Comer',o('cmr',20,T,'Desde 20%, presencial y sin tope. Elige el local en la web de Club de Restaurantes.',1),o('fal',20,T,'Desde 20%, presencial y sin tope. Elige el local en la web de Club de Restaurantes.',1)],
+['Panchita','Comer',o('cmr',40,LV)],
+['Tanta','Comer',o('cmr',40,T,'',0,{h:1})],['Barra Chalaca','Comer',o('cmr',40,T,'',0,{h:1})],['Muu Grill','Comer',o('cmr',40,T,'',0,{h:1})],['Vendetta','Comer',o('cmr',40,[1,2,3,4],'',0,{h:1})],
+['Sabor y Aroma','Comer',o('cmr',40,J)],
+['Rishtedar','Comer',o('ch',40,J)],
+['Pizzería Popular','Comer',o('ch',40,J)],
+['La Sociedad','Comer',o('ch',50,J)],
+['Porfirio','Comer',o('be',50,J),o('rip',20,T),o('ten',20,T,'La página no dice los días: confírmalo.')],
+['Pastamore','Comer',o('be',50,[3]),o('rip',40,[2],'Presencial, tope de $40.000.',0,{m:40000})],
+['Augusta','Comer',o('be',50,LV)],
+['Expendio','Comer',o('rip',20,T,'Presencial, tope de $40.000.',0,{m:40000}),o('ten',20,[0,2,3,4,5,6])],
+['PedidosYa','Comer',o('ch',30,T,'30% adicional. Revisa las condiciones en la app.'),o('rip',30,T,'Tope de $4.000, una vez al mes.',0,{m:4000})],
+['Cinépolis','Panoramas',o('mach',50,JD,'Entradas 2D con tarjeta MACHBANK. Código 488235002026, máximo 4 entradas por compra.',1),o('be',50,T,'Entradas 2D en el cine, pagando con RUTPay. Máximo 4 entradas al mes.'),o('rip','2x1',[5]),o('mp','2 por $8.990',[0],'Con la prepago Mastercard, los domingos. Online cobran $700 de cargo por entrada.',1)],
+['Cineplanet','Panoramas',o('be',40,T,'40% pagando con RUTPay. Con la tarjeta BancoEstado es 30%.')],
+['GameClub','Panoramas',o('be',50,T)],
+['Coney Park','Panoramas',o('rip',25,[1,2,3,4])],
+['Family Park','Panoramas',o('cmr',40,J,'Presencial, sin tope.',1)],
+['Chuck E. Cheese','Panoramas',o('cmr',40,J,'Presencial, con CMR Mastercard.'),o('rip',40,[2],'En juegos y restaurante.')],
+['KidZania','Panoramas',o('be',30,T),o('rip',15,T)],
+['Smart Fit','Panoramas',o('rip',15,T)],
+['Casaideas','Otros',o('be',40,J,'Jueves de diciembre, presencial y online. Sirve con CuentaRUT.',1)],
+['Ansaldo','Otros',o('be',40,JD,'En el total de la boleta, presencial y online. '+R,1)],
+['Farmacias Ahumada','Otros',o('rip',40,T),o('be',30,MV,'El banco publica 30%; otra página muestra 40%.',1),o('cmr',25,[1,6,0])],
+['Farmacias Knop','Otros',o('ch',20,T,'',0,{h:1}),o('be',20,[2])],
+['Cruz Verde','Otros',o('be',40,[3]),o('ch',40,[1],'',0,{h:1})],
+['Salcobrand','Otros',o('mach',20,T,'En la primera unidad de productos adheridos a Mi Salcobrand, presencial.',1)],
+['Unimarc','Otros',o('be',30,[2,3,4],'Revisa en qué productos aplica.')],
+['SuperZoo','Otros',o('cmr',20,[5]),o('rip',20,[6])]
+].map(([n,c,...of])=>({n,c,of}));
+const DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],DS=['dom','lun','mar','mié','jue','vie','sáb'];
+const ICO={Ropa:'<path d="M12 5L4 9l3 7 3-1v15h14V15l3 1 3-7-8-4c-1 3-9 3-10 0z"/>',Comer:'<path d="M5 14C5 7 29 7 29 14zM4 19q3 3 6.500 0t6.500 0 6.500 0 6.500 0M5 24h24c0 4-2 5-5 5H10c-3 0-5-1-5-5z"/>',Panoramas:'<path d="M8 14l3 16h12l3-16zM14 14l1.500 16M20 14l-1.500 16M8 14c-3-3 0-7 3-6 1-4 7-5 8-1 4-2 8 2 6 7"/>'};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+const clp=n=>'$'+Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'.');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let off=load('desc.off',[]),fav=load('desc.fav',[]),cat=load('desc.cat','Ropa'),sel=0,q='',cur=null,pick=0;
+const dias=()=>{const t=new Date();return Array.from({length:14},(_,i)=>new Date(t.getFullYear(),t.getMonth(),t.getDate()+i))};
+const vale=(f,d)=>{const s=iso(d);return !off.includes(f.k)&&f.d.includes(d.getDay())&&s>=(f.a||'2026-12-01')&&s<=(f.z||'2026-12-31')};
+const val=f=>typeof f.v==='number'?f.v:50,txt=f=>typeof f.v==='number'?f.v+'%':f.v;
+const mejores=(s,d)=>s.of.filter(f=>vale(f,d)).sort((a,b)=>val(b)-val(a)||b.f-a.f);
+const dtx=f=>f.d.length===7?'todos los días':f.d.slice().sort((a,b)=>(a||7)-(b||7)).map(x=>DS[x]).join(', ');
+const chip=k=>`<span class="chip" style="--c:${K[k][2]}">${K[k][0]}</span>`;
+const cuando=i=>i===0?'hoy':i===1?'mañana':'el '+DN[dias()[i].getDay()];
+const X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const row=([s,f],extra)=>`<button class="row" data-n="${esc(s.n)}"><span class="n${txt(f[0]).length>4?' t':''}">${txt(f[0])}</span><span><strong>${esc(s.n)}</strong>${chip(f[0].k)} <span class="s">${extra||(f.length>1?`y ${f.length-1} más`:f[0].h?'hasta':'')}</span></span><svg viewBox="0 0 20 20"><path d="M7 4l6 6-6 6"/></svg></button>`;
+const dia=c=>{const d=dias()[sel];return D.filter(s=>s.c===c).map(s=>[s,mejores(s,d)]).filter(x=>x[1].length).sort((a,b)=>val(b[1][0])-val(a[1][0]))};
+const lista=()=>{let h='';
+if(q){const d=dias()[sel],r=D.filter(s=>norm(s.n).includes(norm(q))).map(s=>{const m=mejores(s,d),t=s.of.filter(f=>!off.includes(f.k)).sort((a,b)=>val(b)-val(a));return m.length?[[s,m],cuando(sel)]:t.length?[[s,t],dtx(t[0])]:null}).filter(Boolean);
+h=r.map(x=>row(...x)).join('')||`<p class="no">No tengo "${esc(q)}" con tus tarjetas. Puede existir igual: búscala en la app de tu banco.</p>`}
+else{const r=dia(cat);
+if(!r.length)h=`<p class="no">${iso(dias()[sel])>'2026-12-31'?'Estos descuentos vencieron el 31 de diciembre. Toca actualizarlos.':'Nada aquí '+cuando(sel)+'. Prueba otro día o revisa tus tarjetas.'}</p>`;
+else{const ok=x=>x[1].some(f=>f.f&&val(f)===val(x[1][0])),top=r.find(ok)||r[0],f=top[1][0];
+h=`<button class="hero" data-n="${esc(top[0].n)}"><span class="n">${typeof f.v==='number'?txt(f):'2x1'}</span><span><strong>${esc(top[0].n)}</strong>${chip(f.k)}<span class="s">Toca para calcular cuánto pagas</span></span></button>`;
+const rest=r.filter(x=>x!==top),g=rest.filter(x=>fav.includes(x[0].n)),a=rest.filter(x=>!g.includes(x)&&ok(x)),b=rest.filter(x=>!g.includes(x)&&!ok(x));
+if(g.length)h+=`<h2>Tus guardadas</h2>`+g.map(x=>row(x)).join('');
+if(a.length)h+=`<h2>Publicados por el banco</h2>`+a.map(x=>row(x)).join('');
+if(b.length)h+=`<h2>Pregunta antes de pagar</h2><p class="s">Los vi en otras páginas, no en la del banco.</p>`+b.map(x=>row(x)).join('')}
+h+=`<button class="more" data-c="${cat==='Otros'?'Ropa':'Otros'}">${cat==='Otros'?'Volver a Ropa':'Ver también farmacia, casa y súper'}</button>`}
+$('list').innerHTML=h};
+const pinta=()=>{const ds=dias(),d=ds[sel],cs=['Ropa','Comer','Panoramas'],tot=cs.reduce((a,c)=>a+dia(c).length,0);
+$('days').innerHTML=ds.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${i===0?'Hoy':i===1?'Mañana':DS[x.getDay()]}<b>${x.getDate()}</b></button>`).join('');
+$('say').textContent=tot?`Es lo que somos. ${cuando(sel)[0].toUpperCase()+cuando(sel).slice(1)} hay ${tot} lugares donde pagar menos.`:'Hoy no hay queso. Revisa tus tarjetas o cambia el día.';
+$('tabs').innerHTML=cs.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}"><svg viewBox="0 0 34 34">${ICO[c]}</svg>${c==='Comer'?'Comer y beber':c}<small>${c==='Panoramas'?'cine y más':dia(c).length+' lugares'}</small></button>`).join('');lista()};
+const cuenta=()=>{const f=cur.fs[pick],i=$('precio');if(!i)return;const n=+i.value.replace(/\D/g,'');i.value=n?clp(n).slice(1):'';let a=n*f.v/100;if(f.m&&a>f.m)a=f.m;
+$('sale').innerHTML=n?`Pagas<b>${clp(n-a)}</b>Te ahorras ${clp(a)}${f.m&&a===f.m?' (llegaste al tope)':''}. ${a>=20000?'Rata legendaria.':a>=7000?'Rata orgullosa.':'Algo es algo.'}`:'Escribe el precio y te digo cuánto pagas.'};
+const hoja=()=>{const {s,fs,hoy}=cur,f=fs[pick],otras=s.of.filter(x=>!off.includes(x.k)&&!fs.includes(x)),v=$('precio')?.value||'';
+$('sh').innerHTML=`<header><h3>${esc(s.n)}</h3><button class="ic" id="star" aria-label="Guardar tienda" aria-pressed="${fav.includes(s.n)}"><svg viewBox="0 0 24 24"><path d="M12 3l2.800 5.900 6.200.8-4.600 4.400 1.200 6.400L12 17.400l-5.600 3.100 1.200-6.400L3 9.700l6.200-.8z"/></svg></button><button class="ic" id="x" aria-label="Cerrar">${X}</button></header>
+<div class="opts">${fs.map((g,i)=>`<button class="opt" data-p="${i}" aria-pressed="${i===pick}"><span class="n">${txt(g)}</span><span>${chip(g.k)} <span class="s">${g.h?'hasta, ':''}${dtx(g)}</span></span></button>`).join('')}</div>
+${typeof f.v==='number'?`<div class="calc"><label for="precio">¿Cuánto cuesta?</label><div>$<input id="precio" inputmode="numeric" placeholder="39.990" autocomplete="off" value="${esc(v)}"></div><output id="sale"></output></div>`:''}
+<div class="cond">${hoy?'':`<p class="warn">Ojo: este descuento no corre ${cuando(sel)}. Días: ${dtx(f)}.</p>`}${f.f?'':'<p class="warn">Por confirmar: pregunta en caja antes de pagar.</p>'}${f.t?`<p>${esc(f.t)}</p>`:''}<a href="${f.f?K[f.k][3]:K[f.k][4]}" target="_blank" rel="noopener">Ver de dónde salió</a></div>
+${otras.length?`<ul class="oth"><li class="s">Otros días</li>${otras.map(g=>`<li><b>${txt(g)}</b>${chip(g.k)}<span class="s">${dtx(g)}</span></li>`).join('')}</ul>`:''}`;cuenta()};
+const abre=n=>{const s=D.find(x=>x.n===n),m=mejores(s,dias()[sel]);cur={s,fs:m.length?m:s.of.filter(f=>!off.includes(f.k)).sort((a,b)=>val(b)-val(a)),hoy:m.length>0};pick=0;$('sh').innerHTML='';hoja();$('dlg').showModal();$('dlg').scrollTop=0};
+const tarjetas=()=>{cur=null;$('sh').innerHTML=`<header><h3>Mis tarjetas</h3><span></span><button class="ic" id="x" aria-label="Cerrar">${X}</button></header><p class="s" style="margin:0 0 6px">Apaga la que no quieras usar y sus descuentos desaparecen.</p>`+Object.entries(K).map(([k,x])=>`<button class="sw" data-k="${k}" style="--c:${x[2]}" aria-pressed="${!off.includes(k)}"><i></i><span><strong>${x[0]}</strong><span class="s">${x[1]}</span></span><u></u></button>`).join('')};
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;const x=$('days').scrollLeft;pinta();$('days').scrollLeft=x});
+const setCat=c=>{cat=c;if(c!=='Otros')save('desc.cat',c);q='';$('q').value='';pinta()};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCat(b.dataset.c)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c){setCat(b.dataset.c);$('tabs').scrollIntoView()}else abre(b.dataset.n)});
+$('q').addEventListener('input',e=>{q=e.target.value.trim();lista()});
+$('mine').addEventListener('click',()=>{tarjetas();$('dlg').showModal()});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')||e.target.closest('#x'))return $('dlg').close();
+const b=e.target.closest('button');if(!b)return;
+if(b.id==='star'){const n=cur.s.n;fav=fav.includes(n)?fav.filter(x=>x!==n):[...fav,n];save('desc.fav',fav);b.setAttribute('aria-pressed',fav.includes(n));lista()}
+else if(b.dataset.p){pick=+b.dataset.p;hoja()}
+else if(b.dataset.k){const k=b.dataset.k;off=off.includes(k)?off.filter(x=>x!==k):[...off,k];save('desc.off',off);b.setAttribute('aria-pressed',!off.includes(k));pinta()}});
+$('dlg').addEventListener('input',e=>{if(e.target.id==='precio')cuenta()});
+let ult=iso(new Date());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso(new Date())!==ult){ult=iso(new Date());sel=0;pinta()}});
+pinta();
+}</script></body></html>
