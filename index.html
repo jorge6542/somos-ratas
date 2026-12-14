@@ -244,7 +244,7 @@ h+=`<button class="more" data-c="${cat==='Otros'?'Ropa':'Otros'}">${cat==='Otros
 $('list').innerHTML=h};
 const pinta=()=>{const ds=dias(),d=ds[sel],cs=['Ropa','Comer','Panoramas'],tot=cs.reduce((a,c)=>a+dia(c).length,0);
 $('days').innerHTML=ds.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${i===0?'Hoy':i===1?'Mañana':DS[x.getDay()]}<b>${x.getDate()}</b></button>`).join('');
-$('say').textContent=tot?`${cuando(sel)[0].toUpperCase()+cuando(sel).slice(1)} hay ${tot} lugares donde pagar menos.`:'Hoy no hay queso. Revisa tus tarjetas o cambia el día.';
+$('say').textContent=tot?`${cuando(sel)[0].toUpperCase()+cuando(sel).slice(1)} hay ${tot} lugares donde ratonear.`:'Hoy no hay queso. Revisa tus tarjetas o cambia el día.';
 $('tabs').innerHTML=cs.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}"><svg viewBox="0 0 34 34">${ICO[c]}</svg>${c==='Comer'?'Comer y beber':c}<small>${c==='Panoramas'?'cine y más':dia(c).length+' lugares'}</small></button>`).join('');lista()};
 const cuenta=()=>{const f=cur.fs[pick],i=$('precio');if(!i)return;const n=+i.value.replace(/\D/g,'');i.value=n?clp(n).slice(1):'';let a=n*f.v/100;if(f.m&&a>f.m)a=f.m;
 $('sale').innerHTML=n?`Pagas<b>${clp(n-a)}</b>Te ahorras ${clp(a)}${f.m&&a===f.m?' (llegaste al tope)':''}. ${a>=20000?'Rata legendaria.':a>=7000?'Rata orgullosa.':'Algo es algo.'}`:'Escribe el precio y te digo cuánto pagas.'};
